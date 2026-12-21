@@ -3,12 +3,14 @@ import streamlit as st
 from analyzer import analyze_code
 from ai_reviewer import get_ai_review
 
+# Page configuration
 st.set_page_config(
     page_title="DevMate AI",
     page_icon="🤖",
     layout="wide"
 )
 
+# Main heading
 st.title("🤖 DevMate AI")
 st.subheader("Intelligent Code Reviewer & Debugging Assistant")
 
@@ -18,20 +20,18 @@ st.write(
 )
 
 st.info(
-    "Your code is analyzed as text. DevMate AI does not "
-    "execute submitted code."
+    "Your code is analyzed as text. "
+    "DevMate AI does not execute submitted code."
 )
 
-# Sidebar
+# Sidebar settings
 with st.sidebar:
     st.title("⚙️ Settings")
-    st.write("Connect your Gemini API key to enable AI reviews.")
 
     api_key = st.text_input(
         "Gemini API Key",
         type="password",
-        placeholder="Enter your API key",
-        help="Your key is used for this session and is not saved by this app."
+        placeholder="Enter your API key"
     )
 
     st.divider()
@@ -41,9 +41,7 @@ with st.sidebar:
     st.write("✅ Code quality checks")
     st.write("✅ AI-powered code review")
 
-    st.caption("Built with Python, Streamlit and Gemini.")
-
-# Example code
+# Sample Python code
 sample_code = '''def calculate_total(price, quantity):
     try:
         return price * quantity
@@ -62,7 +60,7 @@ code = st.text_area(
     height=300
 )
 
-# Action buttons
+# IMPORTANT: Define both buttons before using them
 col1, col2 = st.columns(2)
 
 with col1:
@@ -78,7 +76,7 @@ with col2:
         use_container_width=True
     )
 
-# Static analysis
+# Static code analysis
 if static_clicked:
     if not code.strip():
         st.warning("Please enter Python code first.")
@@ -107,7 +105,7 @@ if static_clicked:
             else:
                 st.info(message)
 
-# AI analysis
+# AI-powered code review
 if ai_clicked:
     if not code.strip():
         st.warning("Please enter Python code first.")
@@ -125,12 +123,20 @@ if ai_clicked:
 
             st.markdown(review)
 
+            st.download_button(
+                label="⬇️ Download AI Review",
+                data=review,
+                file_name="devmate_ai_review.md",
+                mime="text/markdown"
+            )
+
         except Exception as error:
             st.error("AI review failed. Here are the error details:")
             st.code(f"{type(error).__name__}: {error}")
 
+# Footer
 st.divider()
 st.caption(
     "DevMate AI is an educational prototype. "
-    "Always verify AI-generated suggestions before using them."
+    "Always verify AI-generated suggestions."
 )
